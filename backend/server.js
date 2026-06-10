@@ -10,6 +10,7 @@ const connectDB=require("./config/db.js");
 //routes path
 const authRoutes = require("./routes/authRoutes");
 
+
 dotenv.config({ path: path.join(__dirname, ".env") });
 
 connectDB()
@@ -31,6 +32,7 @@ app.get("/",(req,res)=>{
 
 //API routes
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/", require("./routes/openaiRoutes"));
 
 app.listen(8080,()=>{
     console.log(`server is running on port 8080 ${process.env.DEV_MODE}`.bgGreen.white);
